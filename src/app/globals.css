@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-orange: #1A47AE;
+  --color-orange-dark: #163A86;
+  --color-espresso: #12244A;
+  --color-cream: #F1EFDF;
+  --color-latte: #E7E4D0;
+  --color-wa-green: #25D366;
+  --color-wa-bg: #ECE5DD;
+  --color-wa-bubble: #DCF8C6;
+  --color-body: #42506E;
+  --color-muted: #6F7A9A;
+  --color-success: #2EAD6B;
+  --color-gold: #8EA6E8;
+  --ease-friendly: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #F1EFDF;
+  color: #42506E;
+}
+
+body {
+  background-color: #F1EFDF;
+  color: #42506E;
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-poppins), system-ui, sans-serif;
+  color: #12244A;
+}
+
+/* Visible accessible focus rings across keyboard navigation */
+:focus-visible {
+  outline: 3px solid #1A47AE;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Primary CTA pulse ring every 4s */
+@keyframes pulseRing {
+  0% {
+    box-shadow: 0 0 0 0 rgba(26, 71, 174, 0.45);
+  }
+  35% {
+    box-shadow: 0 0 0 12px rgba(26, 71, 174, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(26, 71, 174, 0);
+  }
+}
+
+.cta-pulse-ring {
+  animation: pulseRing 4s var(--ease-friendly) infinite;
+}
+
+/* Gentle WhatsApp floating button bounce every 6s */
+@keyframes waBounce {
+  0%, 82%, 100% {
+    transform: translateY(0);
+  }
+  88% {
+    transform: translateY(-7px);
+  }
+  94% {
+    transform: translateY(-2px);
+  }
+}
+
+.wa-float-bounce {
+  animation: waBounce 6s var(--ease-friendly) infinite;
+}
+
+/* 3D card flip helpers for Token Demo */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Pipeline dashed flow animation */
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.animate-dash-flow {
+  animation: dashFlow 1.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .cta-pulse-ring,
+  .wa-float-bounce,
+  .animate-dash-flow {
+    animation: none !important;
+  }
+}
