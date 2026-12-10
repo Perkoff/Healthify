@@ -3,7 +3,7 @@
 import React from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import Link from "next/link";
-import { useSession, signOut } from "next-auth/react";
+import { useSupabaseUser } from "./useSupabaseUser";
 import { Menu, X, Coffee, Sparkles, LogIn, LogOut } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
 import { FRIENDLY_EASE } from "./MotionPrimitives";
@@ -23,8 +23,7 @@ export function Navbar({ onOpenDemo }: NavbarProps) {
   const [scrolled, setScrolled] = React.useState(false);
   const [mobileOpen, setMobileOpen] = React.useState(false);
   const reduce = useReducedMotion();
-  const { data: session, status } = useSession();
-  const firstName = session?.user?.name?.split(" ")[0] || session?.user?.email || "";
+  const { user, status, signOut, displayName: firstName } = useSupabaseUser();
 
   React.useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 18);
@@ -101,12 +100,12 @@ export function Navbar({ onOpenDemo }: NavbarProps) {
         <div className="flex items-center gap-2">
           {status === "authenticated" ? (
             <div className="hidden sm:flex items-center gap-2">
-              <span className="text-sm font-medium text-[#12244A] max-w-[140px] truncate" title={session.user?.email ?? undefined}>
+              <span className="text-sm font-medium text-[#12244A] max-w-[140px] truncate" title={user?.email ?? undefined}>
                 Hi, {firstName}
               </span>
               <button
                 type="button"
-                onClick={() => signOut({ callbackUrl: "/" })}
+                onClick={signOut}
                 className="inline-flex items-center gap-1.5 rounded-pill border-2 border-[#D4D3C6] hover:border-[#1A47AE] text-[#12244A] font-heading font-semibold text-sm px-4 min-h-[44px] transition-colors"
               >
                 <LogOut className="w-4 h-4" strokeWidth={2.2} aria-hidden="true" />
@@ -200,7 +199,7 @@ export function Navbar({ onOpenDemo }: NavbarProps) {
                 {status === "authenticated" ? (
                   <button
                     type="button"
-                    onClick={() => signOut({ callbackUrl: "/" })}
+                    onClick={signOut}
                     className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 rounded-pill border-2 border-[#D4D3C6] text-[#12244A] font-heading font-semibold text-base"
                   >
                     <LogOut className="w-4 h-4" strokeWidth={2.2} aria-hidden="true" />

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Poppins, DM_Sans } from "next/font/google";
 import "./globals.css";
-import { AuthProvider } from "@/components/AuthProvider";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -73,7 +72,7 @@ export default function RootLayout({
         />
       </head>
       <body className="font-sans antialiased bg-[#F1EFDF] text-[#42506E]">
-        <AuthProvider>{children}</AuthProvider>
+        {children}
       </body>
     </html>
   );
