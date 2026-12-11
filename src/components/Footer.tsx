@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { Coffee, Mail, Phone, ShieldCheck } from "lucide-react";
 
 export function Footer() {
@@ -82,19 +83,31 @@ export function Footer() {
                 <span>+1 (555) 019-9999 [PLACEHOLDER]</span>
               </li>
             </ul>
-            <div className="mt-4 flex items-center gap-3 text-xs">
-              <a
-                href="#demo"
-                className="px-3 py-1.5 rounded-full bg-[#12244A] hover:bg-[#1A47AE] hover:text-[#F1EFDF] transition-colors"
+            <div className="mt-4 flex flex-wrap items-center gap-2 text-xs">
+              <Link
+                href="/register"
+                className="px-3 py-1.5 rounded-full bg-[#1A47AE] hover:bg-[#163A86] text-[#F1EFDF] font-semibold transition-colors"
               >
-                Instagram [PLACEHOLDER]
-              </a>
-              <a
-                href="#demo"
-                className="px-3 py-1.5 rounded-full bg-[#12244A] hover:bg-[#1A47AE] hover:text-[#F1EFDF] transition-colors"
+                Register Restaurant
+              </Link>
+              <Link
+                href="/admin/login"
+                className="px-3 py-1.5 rounded-full bg-[#12244A] hover:bg-[#1A47AE] text-[#F1EFDF] transition-colors"
               >
-                LinkedIn [PLACEHOLDER]
-              </a>
+                Super Admin
+              </Link>
+              <Link
+                href="/restaurant"
+                className="px-3 py-1.5 rounded-full bg-[#12244A] hover:bg-[#1A47AE] text-[#F1EFDF] transition-colors"
+              >
+                Restaurant Portal
+              </Link>
+              <Link
+                href="/staff"
+                className="px-3 py-1.5 rounded-full bg-[#12244A] hover:bg-[#1A47AE] text-[#F1EFDF] transition-colors"
+              >
+                Staff Cashier POS
+              </Link>
             </div>
           </div>
         </div>

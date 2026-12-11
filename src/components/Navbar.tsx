@@ -4,7 +4,7 @@ import React from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import { useSupabaseUser } from "./useSupabaseUser";
-import { Menu, X, Coffee, Sparkles, LogIn, LogOut } from "lucide-react";
+import { Menu, X, Coffee, Sparkles, LogIn, LogOut, LayoutDashboard, UserPlus } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
 import { FRIENDLY_EASE } from "./MotionPrimitives";
 
@@ -100,9 +100,24 @@ export function Navbar({ onOpenDemo }: NavbarProps) {
         <div className="flex items-center gap-2">
           {status === "authenticated" ? (
             <div className="hidden sm:flex items-center gap-2">
-              <span className="text-sm font-medium text-[#12244A] max-w-[140px] truncate" title={user?.email ?? undefined}>
+              <span className="text-sm font-medium text-[#12244A] max-w-[120px] truncate" title={user?.email ?? undefined}>
                 Hi, {firstName}
               </span>
+              <Link
+                href={
+                  user?.email?.toLowerCase() === "perkoffres1612@gmail.com"
+                    ? "/admin"
+                    : user?.user_metadata?.role === "staff"
+                    ? "/staff"
+                    : user?.user_metadata?.restaurant_slug
+                    ? `/restaurant/${user.user_metadata.restaurant_slug}`
+                    : "/restaurant"
+                }
+                className="inline-flex items-center gap-1.5 rounded-pill bg-[#E7E4D0] hover:bg-[#D4D3C6] text-[#12244A] font-heading font-semibold text-sm px-4 min-h-[44px] transition-colors"
+              >
+                <LayoutDashboard className="w-4 h-4" strokeWidth={2.2} aria-hidden="true" />
+                Dashboard
+              </Link>
               <button
                 type="button"
                 onClick={signOut}
@@ -113,13 +128,22 @@ export function Navbar({ onOpenDemo }: NavbarProps) {
               </button>
             </div>
           ) : status === "unauthenticated" ? (
-            <Link
-              href="/login"
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-pill border-2 border-[#D4D3C6] hover:border-[#1A47AE] text-[#12244A] font-heading font-semibold text-sm px-4 min-h-[44px] transition-colors"
-            >
-              <LogIn className="w-4 h-4" strokeWidth={2.2} aria-hidden="true" />
-              Log in
-            </Link>
+            <div className="hidden sm:flex items-center gap-2">
+              <Link
+                href="/login"
+                className="inline-flex items-center gap-1.5 rounded-pill border-2 border-[#D4D3C6] hover:border-[#1A47AE] text-[#12244A] font-heading font-semibold text-sm px-4 min-h-[44px] transition-colors"
+              >
+                <LogIn className="w-4 h-4" strokeWidth={2.2} aria-hidden="true" />
+                Log in
+              </Link>
+              <Link
+                href="/register"
+                className="inline-flex items-center gap-1.5 rounded-pill bg-[#E7E4D0] hover:bg-[#D4D3C6] text-[#12244A] font-heading font-semibold text-sm px-4 min-h-[44px] transition-colors"
+              >
+                <UserPlus className="w-4 h-4" strokeWidth={2.2} aria-hidden="true" />
+                Register
+              </Link>
+            </div>
           ) : null}
           <button
             type="button"
@@ -197,23 +221,51 @@ export function Navbar({ onOpenDemo }: NavbarProps) {
 
               <div className="pt-6 border-t border-[#E7E4D0] space-y-3">
                 {status === "authenticated" ? (
-                  <button
-                    type="button"
-                    onClick={signOut}
-                    className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 rounded-pill border-2 border-[#D4D3C6] text-[#12244A] font-heading font-semibold text-base"
-                  >
-                    <LogOut className="w-4 h-4" strokeWidth={2.2} aria-hidden="true" />
-                    Log out{firstName ? ` (${firstName})` : ""}
-                  </button>
+                  <>
+                    <Link
+                      href={
+                        user?.email?.toLowerCase() === "perkoffres1612@gmail.com"
+                          ? "/admin"
+                          : user?.user_metadata?.role === "staff"
+                          ? "/staff"
+                          : user?.user_metadata?.restaurant_slug
+                          ? `/restaurant/${user.user_metadata.restaurant_slug}`
+                          : "/restaurant"
+                      }
+                      onClick={() => setMobileOpen(false)}
+                      className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 rounded-pill bg-[#E7E4D0] text-[#12244A] font-heading font-semibold text-base"
+                    >
+                      <LayoutDashboard className="w-4 h-4" strokeWidth={2.2} aria-hidden="true" />
+                      Open Dashboard
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={signOut}
+                      className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 rounded-pill border-2 border-[#D4D3C6] text-[#12244A] font-heading font-semibold text-base"
+                    >
+                      <LogOut className="w-4 h-4" strokeWidth={2.2} aria-hidden="true" />
+                      Log out{firstName ? ` (${firstName})` : ""}
+                    </button>
+                  </>
                 ) : status === "unauthenticated" ? (
-                  <Link
-                    href="/login"
-                    onClick={() => setMobileOpen(false)}
-                    className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 rounded-pill border-2 border-[#D4D3C6] text-[#12244A] font-heading font-semibold text-base"
-                  >
-                    <LogIn className="w-4 h-4" strokeWidth={2.2} aria-hidden="true" />
-                    Log in
-                  </Link>
+                  <div className="grid grid-cols-2 gap-2">
+                    <Link
+                      href="/login"
+                      onClick={() => setMobileOpen(false)}
+                      className="min-h-[48px] inline-flex items-center justify-center gap-1.5 rounded-pill border-2 border-[#D4D3C6] text-[#12244A] font-heading font-semibold text-sm"
+                    >
+                      <LogIn className="w-4 h-4" strokeWidth={2.2} aria-hidden="true" />
+                      Log in
+                    </Link>
+                    <Link
+                      href="/register"
+                      onClick={() => setMobileOpen(false)}
+                      className="min-h-[48px] inline-flex items-center justify-center gap-1.5 rounded-pill bg-[#E7E4D0] text-[#12244A] font-heading font-semibold text-sm"
+                    >
+                      <UserPlus className="w-4 h-4" strokeWidth={2.2} aria-hidden="true" />
+                      Register
+                    </Link>
+                  </div>
                 ) : null}
                 <button
                   type="button"
